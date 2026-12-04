@@ -15,7 +15,8 @@ from pydantic import ValidationError
 from enums import DetailsTableColumns, OneCWebWMS, MyApp, ReportAddDetails, ClaimWindow
 from utils import (
     delete_empty_rows, error_exit, print_log,  delete_incorrect_upd,
-    generate_docs, extract_details_row, perform_search_with_retry
+    generate_docs, extract_details_row, perform_search_with_retry, 
+    get_nomenclature_details_table
 )
 from models import DetailItem
 
@@ -263,7 +264,7 @@ def add_details(
         # 1С при отсутствии детали генерирует ~80 пустых Custom-элементов, которые уже попадают в children().
         # child_window() в таком случае значительно медленнее (каждый вызов делает полный обход UIA-дерева).
         # children() получает элементы один раз, без повторных поисков, поэтому это самый быстрый вариант здесь.
-        nomenclature_table = geely_window['Статус документа:Table'].wrapper_object()
+        nomenclature_table = get_nomenclature_details_table(geely_window)
         first_cell = nomenclature_table.children()[0]
 
         if first_cell.window_text() == f'{detail_item.part_number} Артикул':

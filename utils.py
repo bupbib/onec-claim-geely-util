@@ -4,7 +4,7 @@ from typing import Literal
 
 import typer 
 from typer import colors 
-from pywinauto import WindowSpecification, mouse
+from pywinauto import WindowSpecification, ElementNotFoundError
 from pywinauto.controls.uiawrapper import UIAWrapper
 from pywinauto.keyboard import send_keys
 import pydirectinput
@@ -235,3 +235,18 @@ def delete_incorrect_upd(window: WindowSpecification, upd: UIAWrapper) -> None:
     elif invoices_window.exists():
         logger.debug(f'Появилось окно с расходными накладными, закрываю')
         invoices_window.child_window(title='Закрыть', control_type='Button').click_input()
+
+
+def get_nomenclature_details_table(window: WindowSpecification) -> UIAWrapper:
+    for properties in ["№ производителя:Table", "Статус документа:Table"]:
+        nomenclature_table = window[properties]
+
+        if not nomenclature_table.exists():
+            continue 
+
+        obj = nomenclature_table.wrapper_object()
+
+        if len(obj.children()) > 0 and obj.element_info.control_type == "Table":
+            return obj
+
+    raise ElementNotFoundError("Не удалось найти тч с номенклатурой деталей по известным свойствам")
