@@ -111,7 +111,6 @@ def add_jobs(
         if need_open_tab: 
             add_job_btn.click_input() 
             geely_window.child_window(title='Отбор только по модели', control_type='CheckBox').click_input()
-            time.sleep(10)
 
         search_dialog_found = perform_search_with_retry(
             window=geely_window,

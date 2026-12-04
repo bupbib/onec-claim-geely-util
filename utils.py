@@ -112,7 +112,10 @@ def perform_search_with_retry(
         if search_type == 'job':
             # set_focus() + клик по первой записи — стабильная комбинация для перевода фокуса.
             # По отдельности оба метода ненадёжны.
-            nomenclature_table = window['Отбор по модели и деталиTable'].wrapper_object()
+
+            nomenclature_table = window['Отбор по модели и деталиTable']
+
+            nomenclature_table.wait("ready", timeout=60)
             nomenclature_table.set_focus()
 
             # UPD 13.04 set_focus() справляется, видимо, проблема была только в keyboard и send_keys
